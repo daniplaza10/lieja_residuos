@@ -101,7 +101,7 @@ def load_data(file_path):
         # ----------------------------------------------------------------
         np.random.seed(42)
         factor_dia = df['dia_semana_num'].apply(lambda x: 1.3 if x >= 4 else 0.8)
-        ruido = np.random.normal(loc=0, scale=15, size=len(df))
+        ruido = np.random.normal(loc=0, scale=2, size=len(df))
         
         df['nivel_llenado_simulado'] = 45 + (factor_dia * 25) + ruido
         df['nivel_llenado_simulado'] = df['nivel_llenado_simulado'].clip(0, 100).round(1)
@@ -527,3 +527,4 @@ with tab4:
 # ==========================================
 st.markdown("---")
 st.caption("Desarrollado con Python y Streamlit | Datos de Open Data Wallonie-Bruxelles | Simulación con fines demostrativos.")
+
